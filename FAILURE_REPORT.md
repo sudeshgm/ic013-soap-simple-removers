@@ -14,7 +14,7 @@ We fitted SOAP's projector ourselves on 15,000 ImageNet training images (15 per 
 - Overlap with the noise-image directions (mean cos²) is at most 0.38 (MAE) and 0.28 (DINOv3), and about chance (~0.003) for the rest.
 - The pre-set stop rule (at least 80% overlap on 4 of 5 models) was not met, so we continued.
 
-Raw numbers: [results/exp1_results.json](results/exp1_results.json)
+Raw numbers: [results/subspace_overlap.json](results/subspace_overlap.json)
 
 ## 3. Reproduction check (ECSSD, 1,000 images, TokenCut, bilateral solver on)
 | Run | Ours maxFβ | Paper maxFβ |
@@ -29,7 +29,7 @@ DINOv2 (both runs) and MAE without SOAP matched within 1 point. MAE with SOAP co
 - Our first fit used the wrong feature type: it was fitted on output tokens but applied to key features. A refit was prepared and then cancelled when the project stopped.
 - More importantly, the paper's headline "Corrected" numbers depend on a "guide" PC and a sign flip that are chosen **by hand for each model**. The code takes them as inputs, and the notebook hard-codes them for DINOv2 (-2, flipped) and CAPI (-1). No value or rule is given for MAE. Our own attempt at an automatic rule did not recover the authors' choices (see [GUIDE_RULE.md](GUIDE_RULE.md)).
 
-Raw numbers: [results/block2_ecssd.json](results/block2_ecssd.json)
+Raw numbers: [results/ecssd_tokencut.json](results/ecssd_tokencut.json)
 
 ## 4. Why we stopped
 The gate we set in advance required both models to reproduce within 1 point, with no hand-tuning. MAE's headline setting can't be set by any stated rule, and we would not hand-tune it to force a match. So the gate failed. Because the blocker sits in the paper and is outside our control, the project was killed.

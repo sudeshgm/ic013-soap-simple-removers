@@ -20,6 +20,6 @@ for BB in dinov2_base ibot_base mae_base capi_large dinov3_base; do
   python ic013/scripts/run_fit.py --imagenet_train "$IMAGENET_TRAIN" --list in1k_train_15k.txt \
      --backbone $BB --out weights --cache_dir feat_cache --device cuda --batch_size $BS
 done
-python ic013/scripts/exp1.py --weights weights --backbones dinov2_base ibot_base mae_base capi_large dinov3_base --out exp1_results.json
-tar czf ic013_weights.tgz weights in1k_train_15k.txt exp1_results.json   # small (~10 MB/backbone); feat_cache stays on GPU host
+python ic013/scripts/subspace_overlap.py --weights weights --backbones dinov2_base ibot_base mae_base capi_large dinov3_base --out subspace_overlap.json
+tar czf ic013_weights.tgz weights in1k_train_15k.txt subspace_overlap.json   # small (~10 MB/backbone); feat_cache stays on GPU host
 echo "Return ic013_weights.tgz; keep feat_cache/*.npy (fp16, ~6-8 GB each) for the full test."

@@ -2,7 +2,7 @@
 Inputs per backbone in --weights: <bb>_cov.pth, <bb>_agg_patch_responses{,_synth}.pth, <bb>_noise_feats.pt
 SOAP weights are produced with SOAP's own SOAP.from_modelname using main_salient.py defaults
 (score_version='scaled', gamma(alpha)=1.0, mu=2.0, tau=0.05). w_d is read back as diag(V^T (I-P) V).
-Usage: python exp1.py --weights DIR --backbones dinov2_base ... --out results.json"""
+Usage: python subspace_overlap.py --weights DIR --backbones dinov2_base ... --out results.json"""
 import os, sys, json, argparse, math, torch
 sys.path.insert(0, os.environ.get('SOAP_ROOT', './soap'))
 from soap import SOAP, WelfordChanEstimator
@@ -54,7 +54,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--weights', required=True); ap.add_argument('--backbones', nargs='+', required=True)
     ap.add_argument('--mu', type=float, default=2.0); ap.add_argument('--tau', type=float, default=0.05)
-    ap.add_argument('--gamma', type=float, default=1.0); ap.add_argument('--out', default='exp1_results.json')
+    ap.add_argument('--gamma', type=float, default=1.0); ap.add_argument('--out', default='subspace_overlap.json')
     a = ap.parse_args()
     res = [run(b, a.weights, a.mu, a.tau, a.gamma) for b in a.backbones]
     json.dump(res, open(a.out, 'w'), indent=1)
