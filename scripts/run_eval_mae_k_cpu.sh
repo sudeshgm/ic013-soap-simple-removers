@@ -12,4 +12,4 @@ run(){ n=$1; shift; mkdir -p $OUT/$n; echo "== $n $(date +%T)"
 python "$(dirname "$(readlink -f "$0")")/.."/scripts/salient_pc_rule.py $W mae_base 8 | tee $OUT/rule_output.txt
 run mae_R1k_mu2_vmax
 [ -n "${GUIDE_DIM:-}" ] && run mae_R1k_mu2_guide${GUIDE_DIM}${FLIP:+_flip} --pca_guide_dim $GUIDE_DIM ${FLIP:+--flip_guide}
-python "$(dirname "$(readlink -f "$0")")/.."/scripts/summarize_block2.py $OUT "$(dirname "$(readlink -f "$0")")/.."/results/block2b_mae_k_ecssd.json
+python "$(dirname "$(readlink -f "$0")")/.."/scripts/summarize_ecssd.py $OUT "$(dirname "$(readlink -f "$0")")/.."/results/mae_key_ecssd.json
